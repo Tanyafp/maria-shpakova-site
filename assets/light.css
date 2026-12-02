@@ -70,9 +70,6 @@ main{overflow:visible}
 .home-topics .topic-preview{min-width:0;position:relative}
 .home-topics .topic-preview-photo{position:relative;overflow:hidden;aspect-ratio:16/9;background:#eef0ee;margin:0 0 22px}
 .home-topics .topic-preview-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:grayscale(.85);transform:scale(1.06);transition:transform .75s var(--ease),object-position .75s var(--ease)}
-.home-topics .topic-stage[data-topic="1"] .topic-preview-photo img{transform:scale(1.11);object-position:47% 42%}
-.home-topics .topic-stage[data-topic="2"] .topic-preview-photo img{transform:scale(1.08);object-position:53% 37%}
-.home-topics .topic-stage[data-topic="3"] .topic-preview-photo img{transform:scale(1.12);object-position:50% 48%}
 .home-topics .topic-panel{max-width:48ch}
 .home-topics .topic-panel p{font-size:clamp(1.05rem,1.4vw,1.3rem);line-height:1.55;margin-bottom:12px}
 .home-topics .topic-panel h3{font-size:1.5rem;margin-bottom:8px}
@@ -87,3 +84,24 @@ main{overflow:visible}
 @media(max-width:850px){.home-topics .topic-stage,.home-topics .topic-stage-head{grid-template-columns:1fr;gap:22px}.home-topics .topic-stage-head h2{max-width:none}.home-topics .topic-choices{padding:0;gap:0}.home-topics .topic-choice{font-size:clamp(1.5rem,5.5vw,2.4rem);padding:10px 0}.home-topics .topic-choice[aria-pressed=true]{transform:translateX(6px)}.home-topics .topic-preview-photo{aspect-ratio:2.1;margin-bottom:15px;max-height:250px}.home-topics .topic-stage.is-enhanced .topic-panels{min-height:100px}.home-topics .topic-stage-actions{margin-top:0}.home-topics .topic-stage:not(.is-enhanced) .topic-panels{grid-template-columns:1fr}}
 @media(max-width:380px){.home-topics .topic-choice{font-size:1.42rem}.home-topics .topic-stage-head h2{font-size:2.2rem}}
 @media(prefers-reduced-motion:reduce){.home-topics .topic-choice,.home-topics .topic-preview-photo img{transition:none!important;transform:none!important}.home-topics .topic-panel.is-entering{animation:none}}
+/* Choreography: movement without decorative graphic elements. */
+.cinema-ready .cover-art img,.cinema-ready .about-grid .portrait img,.cinema-ready .topic-preview-photo img{
+ transform:translate3d(var(--cinema-x,0px),var(--cinema-y,0px),0) scale(var(--cinema-scale,1.12));transition:none;will-change:transform;
+}
+.cinema-ready .cover-copy{translate:0 var(--copy-y,0px)}
+.cinema-ready .topic-preview-photo{isolation:isolate;overflow:hidden}
+.home-topics .topic-preview-photo img{position:absolute;inset:0;opacity:0;transition:opacity .65s cubic-bezier(.22,.7,.18,1);object-position:center 40%;filter:grayscale(.85) brightness(1.025)}
+.home-topics .topic-preview-photo img:first-child,.home-topics .topic-preview-photo img.is-current{opacity:1}
+.home-topics .topic-stage.is-enhanced .topic-preview-photo img:not(.is-current){opacity:0}
+.cinema-ready .home-topics .topic-preview-photo img{transform:translate3d(var(--cinema-x,0px),var(--cinema-y,0px),0) scale(var(--cinema-scale,1.12));transition:opacity .65s cubic-bezier(.22,.7,.18,1)}
+.home-topics .topic-choice{transition:color .3s ease,transform .45s cubic-bezier(.22,.7,.18,1)}
+.home-topics .topic-panel.is-entering{animation:topic-preview-in .45s cubic-bezier(.22,.7,.18,1) both}
+.cinema-ready .button{transition:transform .32s cubic-bezier(.22,.7,.18,1),background .25s,color .25s,border-color .25s}
+.cinema-ready .button:hover{transform:translateY(-3px)}.cinema-ready .button:active{transform:translateY(0)}
+.cinema-ready .desktop a,.cinema-ready .text-link,.cinema-ready .foot-link{transition:color .25s,opacity .25s,transform .3s}
+.cinema-ready .desktop a:hover,.cinema-ready .text-link:hover,.cinema-ready .foot-link:hover{opacity:.73}
+.cinema-ready .qa[open]>p,.cinema-ready .qa[open]>div{animation:topic-preview-in .38s cubic-bezier(.22,.7,.18,1) both}
+.cinema-ready .portrait-curtain{display:none}
+.cinema-exit main,.cinema-exit footer{opacity:.15;transition:opacity .2s ease}
+@media(max-width:680px){.cinema-ready .cover-copy{translate:none}.cinema-ready .cover-art img,.cinema-ready .about-grid .portrait img,.cinema-ready .topic-preview-photo img{transform:translate3d(0,var(--cinema-y,0px),0) scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.cinema-ready .cover-copy{translate:none}.cinema-ready .cover-art img,.cinema-ready .about-grid .portrait img,.cinema-ready .topic-preview-photo img{transform:none!important;transition:none!important}.home-topics .topic-preview-photo img{transition:none!important}.cinema-exit main,.cinema-exit footer{opacity:1}}
