@@ -54,3 +54,34 @@ main{overflow:visible}
 .article-body>section{padding-bottom:0;margin-bottom:35px}.article-nav a{text-underline-offset:4px}.qa{padding:12px 0}.qa summary{font-weight:500}
 @media(min-width:1050px) and (min-height:720px) and (prefers-reduced-motion:no-preference){.rail-active .topic-card{min-height:0}.rail-active .card-copy{padding:0}.rail-active>.shell{min-height:calc(100svh - var(--header-h));justify-content:center}.rail-active .section-head{margin-bottom:clamp(25px,6vh,70px)}.rail-active .actions{margin-top:42px}}
 @media(max-width:680px){.section{padding:42px 0}.brand small{font-size:.56rem}.eyebrow{font-size:.8rem}.cover-copy{padding:36px 0 24px}.home-topics .cards,.directory{gap:29px}.card-copy h3{font-size:1.85rem}.steps article,.steps article:nth-child(2),.steps article:nth-child(3){display:block;padding:12px 0}.steps article h3{margin:0 0 .4em}.steps article .qa{margin-top:8px}.pair-band{padding:46px 0}.teal-note{padding:62px 0}.teal-note h2{font-size:clamp(2.3rem,8vw,3.3rem)}.tariffs article,.tariffs article:nth-child(2),.tariffs article:nth-child(3){padding:18px 0}.composer{padding:0}.contact-grid{gap:28px}.invite-copy{padding:52px 0}}
+
+/* Home topics: native interactive disclosure, no horizontal scroll or ornamental counters. */
+.home-topics{padding:clamp(54px,7vw,110px) 0}
+.home-topics .topic-explorer{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(38px,7vw,112px);align-items:start}
+.home-topics .topic-intro{min-width:0;position:sticky;top:calc(var(--header-h) + 35px)}
+.home-topics .topic-intro h2{font-size:clamp(2.35rem,4vw,4.35rem);max-width:15ch;margin-bottom:.5em;letter-spacing:-.055em}
+.home-topics .topic-intro p{max-width:43ch;font-size:clamp(1rem,1.2vw,1.12rem);line-height:1.75}
+.home-topics .topic-intro .actions{margin-top:24px;gap:12px 20px}
+.home-topics .topic-intro .text-link{white-space:nowrap}
+.home-topics .topic-list{min-width:0;display:grid;gap:8px;align-content:start}
+.home-topics .topic-item{border:0;margin:0;padding:0;min-width:0;background:transparent}
+.home-topics .topic-item summary{display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;cursor:pointer;padding:15px 20px;min-height:64px;color:#424a45;font-size:clamp(1.25rem,2.1vw,2.05rem);font-weight:400;line-height:1.2;letter-spacing:-.035em;transition:background .22s,color .22s}
+.home-topics .topic-item summary::-webkit-details-marker{display:none}
+.home-topics .topic-item summary::marker{content:""}
+.home-topics .topic-item summary:hover{background:#f0f1ef;color:#252827}
+.home-topics .topic-item summary:focus-visible{outline-offset:3px}
+.home-topics .topic-title{min-width:0;overflow-wrap:break-word}
+.home-topics .topic-toggle-icon{flex:0 0 24px;position:relative;width:24px;height:24px;display:grid;place-items:center}
+.home-topics .topic-toggle-icon::before,.home-topics .topic-toggle-icon::after{content:"";position:absolute;background:currentColor;width:14px;height:1px;left:5px;top:11.5px;transition:transform .28s,opacity .28s}
+.home-topics .topic-toggle-icon::after{transform:rotate(90deg)}
+.home-topics .topic-item[open] summary{font-weight:500;color:#252827;padding-bottom:9px}
+.home-topics .topic-item[open] .topic-toggle-icon::after{transform:rotate(0);opacity:0}
+.home-topics .topic-item[open]{background:#f2f3f1}
+.home-topics .topic-detail{padding:4px 20px 24px;max-width:60ch}
+.home-topics .topic-detail p{font-size:clamp(1rem,1.2vw,1.15rem);line-height:1.65;color:#454b48;margin:0 0 14px}
+.home-topics .topic-detail .text-link{display:inline-block;font-size:.95rem;text-underline-offset:5px}
+.home-topics .topic-item[open] .topic-detail{animation:topic-open .32s cubic-bezier(.2,.7,.25,1) both}
+@keyframes topic-open{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.home-topics .topic-explorer{grid-template-columns:1fr;gap:28px}.home-topics .topic-intro{position:static}.home-topics .topic-intro h2{max-width:none}.home-topics .topic-list{max-width:740px}.home-topics .topic-item summary{font-size:clamp(1.35rem,3.8vw,1.9rem)}}
+@media(max-width:680px){.home-topics{padding:48px 0}.home-topics .topic-explorer{gap:26px}.home-topics .topic-intro h2{font-size:clamp(2.2rem,8vw,3rem)}.home-topics .topic-list{gap:4px}.home-topics .topic-item summary{min-height:58px;padding:13px 15px;gap:10px}.home-topics .topic-detail{padding:4px 15px 18px}.home-topics .topic-intro .actions{margin-top:18px}}
+@media(prefers-reduced-motion:reduce){.home-topics .topic-item[open] .topic-detail{animation:none}}
