@@ -29,3 +29,28 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(prefers-reduced-motion:reduce){.cover-art img,.portrait img{transform:none!important}.motion-ready .reveal{opacity:1!important;transform:none!important}}
 /* Keep sticky elements working: only the individual photo/card masks clip overflow. */
 main{overflow:visible}
+
+/* Editorial cleanup: content, typography and photography, without decorative UI. */
+.header,.header.is-scrolled{border:0;box-shadow:none;background:rgba(252,252,251,.97);backdrop-filter:none;-webkit-backdrop-filter:none}
+.eyebrow,.brand small{text-transform:none;letter-spacing:0;font-size:.86rem;font-weight:400}.brand small{font-size:.68rem}
+.desktop a[aria-current=page]{border:0;font-weight:600}.mobile a{border:0;padding:9px 0}
+.cover-copy{padding-block:clamp(54px,7vw,100px)}.cover .eyebrow{margin-bottom:20px}
+.facts,.pair-band,.teal-note,.process,.invite,.footer,.topic-hero,.article-nav,.article-body>section,.contact-prices,.footer-end,.values article,.values.three article,.steps,.steps article,.steps article:nth-child(2),.steps article:nth-child(3),.tariffs,.tariffs article,.tariffs article:nth-child(2),.tariffs article:nth-child(3),.qa,.composer,.composer fieldset,.boundary{border:0}
+.boundary,.article-nav{padding-left:0}.footer-end{padding-top:0}.composer{padding:0}.composer fieldset{padding-top:0;margin-top:26px}.composer legend{font-weight:500}.facts .shell{justify-content:flex-start;gap:12px 30px;padding:18px 0}
+.section{padding:clamp(46px,6vw,90px) 0}.section-head{margin-bottom:clamp(24px,3vw,42px)}
+.home-topics .cards,.directory{counter-reset:none;gap:clamp(28px,5vw,68px)}
+.topic-card,.topic-card.teal,.topic-card.rose,.topic-card.gold{counter-increment:none;border:0;min-height:0;padding:0;justify-content:flex-start}
+.topic-card::before{content:none;display:none}.card-copy,.directory .card-copy{border:0;padding:0;flex:1}
+.topic-card .arrow{display:none}.directory .arrow{display:inline-flex;font-size:.9rem;margin-top:12px}
+.card-copy h3{margin-bottom:.38em;max-width:23ch;font-size:clamp(1.7rem,2.7vw,2.8rem);line-height:1.16}
+.card-copy p{margin:0;max-width:45ch;line-height:1.65}
+.motion-progress,.scroll-mark,.rail-progress,.thread{display:none!important}
+.pair-band{padding:clamp(50px,7vw,110px) 0}.pair-layout>div{margin-inline:0;max-width:780px}.pair-layout .eyebrow{margin-bottom:12px}
+.teal-note{min-height:0;padding:clamp(65px,9vw,140px) 0}.teal-note .shell{text-align:left;max-width:none}.teal-note h2{margin:0 0 .45em;max-width:22ch;font-size:clamp(2.5rem,4.7vw,5rem)}.teal-note p{margin:0;max-width:62ch}
+.steps article,.steps article:nth-child(2),.steps article:nth-child(3){grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:10px 38px;padding:20px 0;align-items:start}.steps article>span{display:none}.steps article .qa{grid-column:2;max-width:100%}.steps article h3{font-size:clamp(1.45rem,2.2vw,2.2rem)}
+.stack{display:grid;max-width:900px;margin-inline:0;gap:35px;padding:0}.stack-card,.stack-card.s2,.stack-card.s3{position:static;background:transparent;border:0;box-shadow:none;padding:0;min-height:0}.stack-card h3{font-size:clamp(1.6rem,2.5vw,2.5rem)}
+.values article,.values.three article{padding:12px 0}.tariffs article,.tariffs article:nth-child(2),.tariffs article:nth-child(3){padding:20px 25px 20px 0}
+.invite{min-height:0}.invite-copy{padding:clamp(55px,7vw,110px) 0}.invite h2{font-size:clamp(2.5rem,4.6vw,5rem)}.footer{padding-top:42px}
+.article-body>section{padding-bottom:0;margin-bottom:35px}.article-nav a{text-underline-offset:4px}.qa{padding:12px 0}.qa summary{font-weight:500}
+@media(min-width:1050px) and (min-height:720px) and (prefers-reduced-motion:no-preference){.rail-active .topic-card{min-height:0}.rail-active .card-copy{padding:0}.rail-active>.shell{min-height:calc(100svh - var(--header-h));justify-content:center}.rail-active .section-head{margin-bottom:clamp(25px,6vh,70px)}.rail-active .actions{margin-top:42px}}
+@media(max-width:680px){.section{padding:42px 0}.brand small{font-size:.56rem}.eyebrow{font-size:.8rem}.cover-copy{padding:36px 0 24px}.home-topics .cards,.directory{gap:29px}.card-copy h3{font-size:1.85rem}.steps article,.steps article:nth-child(2),.steps article:nth-child(3){display:block;padding:12px 0}.steps article h3{margin:0 0 .4em}.steps article .qa{margin-top:8px}.pair-band{padding:46px 0}.teal-note{padding:62px 0}.teal-note h2{font-size:clamp(2.3rem,8vw,3.3rem)}.tariffs article,.tariffs article:nth-child(2),.tariffs article:nth-child(3){padding:18px 0}.composer{padding:0}.contact-grid{gap:28px}.invite-copy{padding:52px 0}}
